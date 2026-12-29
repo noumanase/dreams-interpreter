@@ -1,7 +1,7 @@
 import OpenAI from 'openai';
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY
-  });
+});
 
 // Call OpenAI API for dream interpretation
 export async function getDreamInterpretation(dreamText) {
@@ -14,7 +14,7 @@ export async function getDreamInterpretation(dreamText) {
   try {
     const message = await openai.chat.completions.create({
       model,
-      max_tokens: 512,
+      max_completion_tokens: 512,
       messages: [
         {
           role: 'system',
